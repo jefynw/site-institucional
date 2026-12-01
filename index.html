@@ -198,12 +198,12 @@
   .rolar.girando svg { animation: gira .6s ease-in-out; }
   @keyframes gira { to { transform: rotate(540deg); } }
 
-  /* Entrada única do hero */
+  /* Entrada única do hero (o estado inicial fica dentro do keyframe, então o elemento nunca fica invisível) */
   @media (prefers-reduced-motion: no-preference) {
-    .entra { opacity: 0; transform: translateY(14px); animation: entra .7s cubic-bezier(.2,.7,.2,1) backwards; animation-delay: var(--d, 0s); }
-    @keyframes entra { to { opacity: 1; transform: none; } }
-    .sobe { opacity: 0; transform: translateY(60px); animation: sobe 1s cubic-bezier(.2,.8,.2,1) .25s backwards; }
-    @keyframes sobe { to { opacity: 1; transform: none; } }
+    .entra { animation: entra .7s cubic-bezier(.2,.7,.2,1) backwards; animation-delay: var(--d, 0s); }
+    @keyframes entra { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    .sobe { animation: sobe 1s cubic-bezier(.2,.8,.2,1) .25s backwards; }
+    @keyframes sobe { from { opacity: 0; transform: translateY(60px); } to { opacity: 1; transform: none; } }
   }
 
   /* ===== Seções ===== */
@@ -299,8 +299,7 @@
         <button class="rolar entra" style="--d:.6s" id="rolar" type="button">
           <svg viewBox="0 0 64 64" aria-hidden="true">
             <polygon points="32,3 58,18 58,46 32,61 6,46 6,18" fill="#b3222a" stroke="#5c0b10" stroke-width="3" stroke-linejoin="round"/>
-            <polygon points="32,12 51,45 13,45" fill="none" stroke="#5c0b10" stroke-width="2" stroke-linejoin="round"/>
-            <text id="rolarNum" x="32" y="37" text-anchor="middle" font-family="Roboto, sans-serif" font-size="17" font-weight="700" fill="#f3d38a">20</text>
+            <text id="rolarNum" x="32" y="39" text-anchor="middle" font-family="Roboto, sans-serif" font-size="18" font-weight="700" fill="#f3d38a">20</text>
           </svg>
           Role um d20
         </button>
@@ -336,8 +335,8 @@
             <p>Seus personagens ao alcance do polegar, na hora da sessão.</p>
           </li>
           <li>
-            <h3>Gildas <span class="breve">em construção</span></h3>
-            <p>Um cantinho animado para o grupo se reunir com pessoas que tenham interesses parecidos.</p>
+            <h3>Sala da fogueira <span class="breve">em construção</span></h3>
+            <p>Um cantinho animado para o grupo se reunir ao redor do fogo.</p>
           </li>
         </ul>
       </div>
