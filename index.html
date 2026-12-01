@@ -1,11 +1,545 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <title>Política de Privacidade</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bolso Arcano · RPG de mesa no seu bolso</title>
+<meta name="description" content="Bolso Arcano: campanhas, conexões e conversas com o seu grupo de RPG, num só lugar. Em Alfa para Android.">
+<meta name="theme-color" content="#3e6921">
+
+<!-- Compartilhamento (WhatsApp, Instagram, etc.)
+     TROQUE pelo endereço completo do seu site, ex.: https://SEUUSUARIO.github.io/SEURepo/assets/og.jpg -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bolso Arcano">
+<meta property="og:description" content="Toda aventura começa em um lugar. Campanhas, conexões e conversas com o seu grupo de RPG.">
+<meta property="og:image" content="assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+
+<script>
+  // Define o tema antes da página aparecer (evita "piscar"): escolha salva > preferência do aparelho
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('tema'); } catch (e) {}
+    if (t !== 'claro' && t !== 'escuro') {
+      t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+    }
+    document.documentElement.setAttribute('data-tema', t);
+  })();
+</script>
+
+<style>
+  /* ===== Paleta (tirada dos prints do app) ===== */
+  :root {
+    --bg: #fbf9ec;
+    --surface: #f4efdc;
+    --surface-2: #ede6cc;
+    --text: #211c00;
+    --muted: #5e5a3f;
+    --line: #d4ceb4;
+    --primary: #3e6921;
+    --verde-escuro: #173801;
+    --verde-claro: #a3d57e;
+    --creme: #f4efdc;
+    --brilho: #d0ded1;       /* névoa da floresta no topo */
+    --btn-bg: #3e6921;
+    --btn-text: #ffffff;
+    --mote: 62, 105, 33;     /* cor dos vaga-lumes (RGB) */
+    --sombra: 0 18px 40px -18px rgba(33, 28, 0, .45);
+  }
+  :root[data-tema="escuro"] {
+    --bg: #181300;
+    --surface: #231e0a;
+    --surface-2: #2e2a11;
+    --text: #ece3c0;
+    --muted: #c3b97e;
+    --line: #3b3520;
+    --primary: #a3d57e;
+    --brilho: #26381e;
+    --btn-bg: #a3d57e;
+    --btn-text: #173801;
+    --mote: 243, 210, 160;
+    --sombra: 0 18px 40px -18px rgba(0, 0, 0, .8);
+  }
+  /* Se o JavaScript estiver desligado, segue o aparelho */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-tema]) {
+      --bg: #181300; --surface: #231e0a; --surface-2: #2e2a11; --text: #ece3c0; --muted: #c3b97e;
+      --line: #3b3520; --primary: #a3d57e; --brilho: #26381e; --btn-bg: #a3d57e; --btn-text: #173801;
+      --mote: 243, 210, 160;
+    }
+  }
+
+  /* ===== Base ===== */
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color .3s ease, color .3s ease;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--verde-claro); outline-offset: 3px; border-radius: 6px; }
+  .wrap { width: min(1080px, 100% - 2.5rem); margin-inline: auto; }
+
+  /* ===== Barra superior (igual ao topo do app) ===== */
+  .topo {
+    position: sticky; top: 0; z-index: 20;
+    background: #3e6921; color: var(--creme);
+  }
+  .topo .wrap { display: flex; align-items: center; justify-content: space-between; padding-block: .7rem; gap: 1rem; }
+  .marca { display: flex; align-items: center; gap: .75rem; text-decoration: none; }
+  .marca img { width: 40px; height: 40px; border-radius: 10px; }
+  .marca b { display: block; font-size: 1.25rem; font-weight: 700; line-height: 1.1; }
+  .marca small { display: block; font-size: .8rem; opacity: .8; line-height: 1.2; }
+  .tema {
+    appearance: none; border: 0; cursor: pointer;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: rgba(255,255,255,.12); color: var(--creme);
+    display: grid; place-items: center;
+    transition: background-color .2s;
+  }
+  .tema:hover { background: rgba(255,255,255,.22); }
+  .tema svg { width: 22px; height: 22px; }
+  .tema .lua { display: none; }
+  :root[data-tema="escuro"] .tema .sol { display: none; }
+  :root[data-tema="escuro"] .tema .lua { display: block; }
+
+  /* ===== Botões ===== */
+  .botoes { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+    min-height: 52px; padding: 0 1.6rem;
+    border-radius: 999px; border: 2px solid transparent;
+    font: inherit; font-weight: 500; text-decoration: none; cursor: pointer;
+    transition: transform .15s ease, background-color .2s, border-color .2s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(0); }
+  .btn-principal { background: var(--btn-bg); color: var(--btn-text); }
+  .btn-contorno { border-color: var(--primary); color: var(--primary); background: transparent; }
+  .btn-contorno:hover { background: var(--surface-2); }
+  .btn svg { width: 22px; height: 22px; flex: none; }
+
+  /* ===== Hero ===== */
+  .hero {
+    position: relative; overflow: hidden; isolation: isolate;
+    padding-block: clamp(2.5rem, 7vw, 5rem) clamp(3rem, 8vw, 6rem);
+    background:
+      radial-gradient(70% 60% at 75% 25%, var(--brilho), transparent 70%),
+      var(--bg);
+    transition: background-color .3s;
+  }
+  #luz { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+  .hero .wrap { display: grid; gap: 2.5rem; align-items: center; }
+  @media (min-width: 860px) { .hero .wrap { grid-template-columns: 1.1fr .9fr; gap: 3rem; } }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(2.4rem, 7.2vw, 4.4rem);
+    line-height: 1.04; font-weight: 700; letter-spacing: -.02em;
+    color: var(--primary);
+    max-width: 14ch;
+  }
+  .hero p.sub { margin: 1.25rem 0 0; max-width: 34rem; color: var(--muted); font-size: 1.15rem; }
+  .nota { margin: 1rem 0 0; font-size: .95rem; color: var(--muted); }
+
+  .palco { position: relative; display: grid; justify-items: center; }
+  .dragao-box { position: relative; width: min(340px, 78vw); }
+  .dragao {
+    width: 100%; height: auto; cursor: pointer;
+    filter: drop-shadow(0 22px 22px rgba(0,0,0,.28));
+    transform-origin: 50% 90%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .dragao.pula { animation: pula .55s cubic-bezier(.3,1.6,.5,1); }
+  .dragao.treme { animation: treme .5s linear; }
+  @keyframes pula { 0% { transform: translateY(0) scale(1); } 35% { transform: translateY(-22px) scale(1.04); } 100% { transform: translateY(0) scale(1); } }
+  @keyframes treme { 0%,100% { transform: rotate(0); } 20% { transform: rotate(-4deg); } 40% { transform: rotate(4deg); } 60% { transform: rotate(-3deg); } 80% { transform: rotate(2deg); } }
+
+  .balao {
+    position: absolute; left: 50%; top: -1.2rem; z-index: 2;
+    transform: translate(-50%, 8px) scale(.9);
+    min-width: 12rem; max-width: 16rem; text-align: center;
+    background: var(--surface); color: var(--text);
+    border: 2px solid var(--primary); border-radius: 18px;
+    padding: .6rem 1rem .7rem;
+    box-shadow: var(--sombra);
+    opacity: 0; pointer-events: none;
+    transition: opacity .2s, transform .25s cubic-bezier(.3,1.6,.5,1);
+  }
+  .balao.aberto { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  .balao strong { display: block; font-size: 2rem; line-height: 1.1; color: var(--primary); }
+  .balao span { font-size: .95rem; line-height: 1.3; display: block; }
+
+  .rolar {
+    margin-top: 1.25rem;
+    display: inline-flex; align-items: center; gap: .7rem;
+    min-height: 52px; padding: .3rem 1.4rem .3rem .6rem;
+    border-radius: 999px; border: 2px solid var(--line);
+    background: var(--surface); color: var(--text);
+    font: inherit; font-weight: 500; cursor: pointer;
+    transition: border-color .2s, transform .15s;
+  }
+  .rolar:hover { border-color: var(--primary); transform: translateY(-2px); }
+  .rolar svg { width: 40px; height: 40px; }
+  .rolar.girando svg { animation: gira .6s ease-in-out; }
+  @keyframes gira { to { transform: rotate(540deg); } }
+
+  /* Entrada única do hero */
+  @media (prefers-reduced-motion: no-preference) {
+    .entra { opacity: 0; transform: translateY(14px); animation: entra .7s cubic-bezier(.2,.7,.2,1) backwards; animation-delay: var(--d, 0s); }
+    @keyframes entra { to { opacity: 1; transform: none; } }
+    .sobe { opacity: 0; transform: translateY(60px); animation: sobe 1s cubic-bezier(.2,.8,.2,1) .25s backwards; }
+    @keyframes sobe { to { opacity: 1; transform: none; } }
+  }
+
+  /* ===== Seções ===== */
+  section { padding-block: clamp(3rem, 8vw, 5.5rem); }
+  h2 { margin: 0 0 .75rem; font-size: clamp(1.8rem, 4.5vw, 2.6rem); line-height: 1.12; letter-spacing: -.01em; color: var(--primary); font-weight: 700; }
+  .lead { margin: 0; color: var(--muted); max-width: 34rem; }
+
+  .dentro .wrap { display: grid; gap: 3rem; }
+  @media (min-width: 900px) { .dentro .wrap { grid-template-columns: 1fr 1fr; align-items: start; gap: 4rem; } .telas { position: sticky; top: 6rem; } }
+
+  .lista { list-style: none; margin: 2rem 0 0; padding: 0; }
+  .lista li { padding: 1.15rem 0 1.15rem 1.25rem; border-top: 1px solid var(--line); border-left: 4px solid var(--primary); margin-bottom: -1px; }
+  .lista li:last-child { border-bottom: 1px solid var(--line); }
+  .lista h3 { margin: 0 0 .15rem; font-size: 1.15rem; font-weight: 500; }
+  .lista p { margin: 0; color: var(--muted); font-size: 1rem; }
+  .breve { display: inline-block; margin-left: .5rem; padding: .05rem .6rem; font-size: .8rem; font-weight: 500; border-radius: 999px; background: var(--surface-2); color: var(--primary); vertical-align: middle; }
+
+  /* Celulares */
+  .telas { display: flex; justify-content: center; align-items: flex-start; gap: 1.25rem; padding-block: 1rem; }
+  .cel {
+    width: min(230px, 42vw);
+    border: 8px solid #0d0b05; border-radius: 34px; overflow: hidden;
+    background: #0d0b05; box-shadow: var(--sombra);
+  }
+  .cel + .cel { margin-top: 3.5rem; }
+  .cel img { width: 100%; height: auto; }
+  .cel .claro { display: block; } .cel .escuro { display: none; }
+  :root[data-tema="escuro"] .cel .claro { display: none; }
+  :root[data-tema="escuro"] .cel .escuro { display: block; }
+
+  /* Faixa Alfa (verde do app) */
+  .alfa { background: #3e6921; color: var(--creme); }
+  .alfa h2 { color: #e8f3d9; }
+  .alfa .lead { color: rgba(244,239,220,.85); }
+  .alfa .btn-principal { background: #a3d57e; color: #173801; }
+  .alfa .btn-contorno { border-color: rgba(244,239,220,.6); color: var(--creme); }
+  .alfa .btn-contorno:hover { background: rgba(255,255,255,.12); }
+  .alfa .nota { color: rgba(244,239,220,.75); }
+
+  /* Rodapé */
+  footer { padding-block: 2rem 2.5rem; color: var(--muted); font-size: .95rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+  footer .marca-rodape { display: flex; align-items: center; gap: .75rem; }
+  footer img { width: 36px; height: 36px; border-radius: 9px; }
+  footer p { margin: 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition-duration: .01ms !important; }
+  }
+</style>
 </head>
+
 <body>
-    <h1>Política de Privacidade</h1>
-    <p>Insira aqui o texto da sua política...</p>
+
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="#inicio" aria-label="Bolso Arcano, voltar ao início">
+      <img src="assets/icone.png" alt="" width="40" height="40">
+      <span><b>Bolso Arcano</b><small>v0.0.0.24 Alfa</small></span>
+    </a>
+    <button class="tema" id="tema" type="button" aria-label="Alternar entre tema claro e escuro">
+      <svg class="sol" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0-5a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1Zm0 17a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0v-2a1 1 0 0 1 1-1ZM4.2 4.2a1 1 0 0 1 1.4 0l1.4 1.4A1 1 0 0 1 5.6 7L4.2 5.6a1 1 0 0 1 0-1.4Zm12.8 12.8a1 1 0 0 1 1.4 0l1.4 1.4a1 1 0 0 1-1.4 1.4L17 18.4a1 1 0 0 1 0-1.4ZM2 12a1 1 0 0 1 1-1h2a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1Zm17 0a1 1 0 0 1 1-1h2a1 1 0 1 1 0 2h-2a1 1 0 0 1-1-1ZM4.2 19.8a1 1 0 0 1 0-1.4L5.6 17A1 1 0 0 1 7 18.4l-1.4 1.4a1 1 0 0 1-1.4 0ZM17 7a1 1 0 0 1 0-1.4l1.4-1.4a1 1 0 1 1 1.4 1.4L18.4 7A1 1 0 0 1 17 7Z"/></svg>
+      <svg class="lua" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <!-- HERO -->
+  <div class="hero">
+    <canvas id="luz" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div>
+        <h1 class="entra" style="--d:.1s">Toda aventura começa em um lugar.</h1>
+        <p class="sub entra" style="--d:.25s">O Bolso Arcano leva a sua mesa de RPG para o celular: campanhas, conexões e conversas com o seu grupo, tudo no mesmo app.</p>
+        <div class="botoes entra" style="--d:.4s">
+          <a class="btn btn-principal" data-link="baixar" href="#alfa">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 3h2v9.2l3.3-3.3 1.4 1.4L12 16.1l-5.7-5.8 1.4-1.4 3.3 3.3V3ZM5 19h14v2H5v-2Z"/></svg>
+            Quero testar a Alfa
+          </a>
+          <a class="btn btn-contorno" href="#dentro">Ver o app por dentro</a>
+        </div>
+        <p class="nota entra" style="--d:.5s">Para Android. Ainda em testes com um grupo pequeno.</p>
+      </div>
+
+      <div class="palco">
+        <div class="dragao-box">
+          <div class="balao" id="balao" role="status" aria-live="polite"><strong id="balaoNum"></strong><span id="balaoTxt"></span></div>
+          <img class="dragao sobe" id="dragao" src="assets/dragao.webp" width="756" height="900" alt="Dragãozinho verde dentro de um bolso, segurando um dado de vinte faces">
+        </div>
+        <button class="rolar entra" style="--d:.6s" id="rolar" type="button">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <polygon points="32,3 58,18 58,46 32,61 6,46 6,18" fill="#b3222a" stroke="#5c0b10" stroke-width="3" stroke-linejoin="round"/>
+            <polygon points="32,12 51,45 13,45" fill="none" stroke="#5c0b10" stroke-width="2" stroke-linejoin="round"/>
+            <text id="rolarNum" x="32" y="37" text-anchor="middle" font-family="Roboto, sans-serif" font-size="17" font-weight="700" fill="#f3d38a">20</text>
+          </svg>
+          Role um d20
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- O APP POR DENTRO -->
+  <section class="dentro" id="dentro">
+    <div class="wrap">
+      <div>
+        <h2>A taverna está aberta</h2>
+        <p class="lead">Tudo o que a sua mesa precisa para se encontrar, combinar a próxima sessão e continuar a história entre uma partida e outra.</p>
+        <ul class="lista">
+          <li>
+            <h3>Crônicas &amp; Notícias</h3>
+            <p>As novidades do app e os posts do blog já na tela inicial.</p>
+          </li>
+          <li>
+            <h3>Feed de Conexões</h3>
+            <p>Veja o que seus amigos e suas mesas publicaram, com texto formatado: negrito, itálico, destaque e mais.</p>
+          </li>
+          <li>
+            <h3>Campanhas</h3>
+            <p>Publique na sua campanha e acompanhe o que acontece em cada mesa.</p>
+          </li>
+          <li>
+            <h3>Mensagens privadas e grupos</h3>
+            <p>Converse com um amigo ou com a mesa inteira sem sair do app.</p>
+          </li>
+          <li>
+            <h3>Fichas de personagem</h3>
+            <p>Seus personagens ao alcance do polegar, na hora da sessão.</p>
+          </li>
+          <li>
+            <h3>Sala da fogueira <span class="breve">em construção</span></h3>
+            <p>Um cantinho animado para o grupo se reunir ao redor do fogo.</p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="telas" aria-label="Telas do aplicativo">
+        <figure class="cel" style="margin:0">
+          <img class="claro" src="assets/home-claro.webp" width="540" height="1200" loading="lazy" alt="Tela inicial do app no tema claro, com as Crônicas e Notícias e o feed de conexões">
+          <img class="escuro" src="assets/home-escuro.webp" width="540" height="1200" loading="lazy" alt="Tela inicial do app no tema escuro, com as Crônicas e Notícias e o feed de conexões">
+        </figure>
+        <figure class="cel" style="margin:0">
+          <img class="claro" src="assets/login-claro.webp" width="540" height="1397" loading="lazy" alt="Tela de entrada do app no tema claro: Iniciar Jornada">
+          <img class="escuro" src="assets/login-escuro.webp" width="540" height="1397" loading="lazy" alt="Tela de entrada do app no tema escuro: Iniciar Jornada">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALFA -->
+  <section class="alfa" id="alfa">
+    <div class="wrap">
+      <h2>Estamos em Alfa</h2>
+      <p class="lead">A versão 0.0.0.24 está nas mãos de um grupo pequeno de testadores. Quer sentar nessa mesa e ajudar a moldar o app?</p>
+      <div class="botoes">
+        <a class="btn btn-principal" data-link="baixar" href="#alfa">Quero testar a Alfa</a>
+        <a class="btn btn-contorno" data-link="instagram" href="#alfa">Acompanhar no Instagram</a>
+      </div>
+      <p class="nota" id="alfaAviso" hidden>Os links de download e Instagram ainda não foram configurados.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="marca-rodape">
+      <img src="assets/icone.png" alt="" width="36" height="36">
+      <p><strong>Bolso Arcano</strong><br>Toda aventura começa em um lugar.</p>
+    </div>
+    <p>Feito por Jeff · 2026</p>
+  </div>
+</footer>
+
+<script>
+  /* ============================================================
+     CONFIGURAÇÃO: coloque aqui os seus links.
+     Deixe vazio ('') enquanto não tiver; o botão só rola a página.
+     ============================================================ */
+  var LINKS = {
+    baixar: '',      // ex.: link de um Google Forms (lista de espera) ou do APK em GitHub Releases
+    instagram: ''    // ex.: 'https://instagram.com/seuperfil'
+  };
+
+  (function () {
+    'use strict';
+    var reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var raiz = document.documentElement;
+
+    /* ---- Links configuráveis ---- */
+    var semLink = false;
+    document.querySelectorAll('[data-link]').forEach(function (a) {
+      var url = LINKS[a.getAttribute('data-link')];
+      if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; }
+      else if (a.closest('.alfa')) { semLink = true; }
+    });
+    // Só mostra o aviso de "não configurado" se você abrir a página localmente (para lembrar de configurar)
+    if (semLink && (location.protocol === 'file:' || location.hostname === 'localhost')) {
+      document.getElementById('alfaAviso').hidden = false;
+    }
+
+    /* ---- Tema claro/escuro ---- */
+    document.getElementById('tema').addEventListener('click', function () {
+      var novo = raiz.getAttribute('data-tema') === 'escuro' ? 'claro' : 'escuro';
+      raiz.setAttribute('data-tema', novo);
+      try { localStorage.setItem('tema', novo); } catch (e) {}
+    });
+
+    /* ---- Vaga-lumes + faíscas (canvas do hero) ---- */
+    var cv = document.getElementById('luz');
+    var ctx = cv.getContext('2d');
+    var hero = cv.parentElement;
+    var W = 0, H = 0, dpr = 1, moscas = [], faiscas = [], visivel = true, ativo = false;
+
+    function ajusta() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = hero.clientWidth; H = hero.clientHeight;
+      cv.width = W * dpr; cv.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.max(10, Math.min(34, Math.round(W * H / 26000)));
+      moscas = [];
+      for (var i = 0; i < n; i++) {
+        moscas.push({
+          x: Math.random() * W, y: Math.random() * H,
+          r: 1.2 + Math.random() * 2,
+          fase: Math.random() * 6.28, vel: .4 + Math.random() * .8,
+          dx: (Math.random() - .5) * .18, dy: -.05 - Math.random() * .15
+        });
+      }
+    }
+
+    function quadro(t) {
+      if (!ativo) return;
+      ctx.clearRect(0, 0, W, H);
+      var cor = getComputedStyle(raiz).getPropertyValue('--mote').trim() || '243,210,160';
+      for (var i = 0; i < moscas.length; i++) {
+        var m = moscas[i];
+        m.x += m.dx + Math.sin(t / 1800 * m.vel + m.fase) * .25;
+        m.y += m.dy;
+        if (m.y < -10) { m.y = H + 10; m.x = Math.random() * W; }
+        if (m.x < -10) m.x = W + 10; if (m.x > W + 10) m.x = -10;
+        var a = .25 + .6 * (.5 + .5 * Math.sin(t / 900 * m.vel + m.fase));
+        ctx.beginPath();
+        ctx.fillStyle = 'rgba(' + cor + ',' + a.toFixed(3) + ')';
+        ctx.shadowColor = 'rgba(' + cor + ',.9)';
+        ctx.shadowBlur = 12;
+        ctx.arc(m.x, m.y, m.r, 0, 6.283);
+        ctx.fill();
+      }
+      ctx.shadowBlur = 0;
+      for (var j = faiscas.length - 1; j >= 0; j--) {
+        var f = faiscas[j];
+        f.vy += .12; f.x += f.vx; f.y += f.vy; f.vida -= 1;
+        if (f.vida <= 0) { faiscas.splice(j, 1); continue; }
+        ctx.globalAlpha = Math.min(1, f.vida / 25);
+        ctx.fillStyle = f.cor;
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(quadro);
+    }
+
+    function liga() { if (!ativo && visivel && !document.hidden && !reduz) { ativo = true; requestAnimationFrame(quadro); } }
+    function desliga() { ativo = false; }
+
+    if (!reduz) {
+      ajusta();
+      window.addEventListener('resize', ajusta);
+      new IntersectionObserver(function (e) { visivel = e[0].isIntersecting; visivel ? liga() : desliga(); }).observe(hero);
+      document.addEventListener('visibilitychange', function () { document.hidden ? desliga() : liga(); });
+      liga();
+    }
+
+    function explode() {
+      if (reduz) return;
+      var rh = hero.getBoundingClientRect();
+      var rd = document.getElementById('dragao').getBoundingClientRect();
+      var cx = rd.left - rh.left + rd.width * .62, cy = rd.top - rh.top + rd.height * .45;
+      var cores = ['#f3d38a', '#e8c872', '#a3d57e', '#ffffff', '#d94a4a'];
+      for (var i = 0; i < 46; i++) {
+        var ang = Math.random() * 6.283, v = 2 + Math.random() * 5;
+        faiscas.push({ x: cx, y: cy, vx: Math.cos(ang) * v, vy: Math.sin(ang) * v - 2, r: 1.5 + Math.random() * 2.5, vida: 50 + Math.random() * 40, cor: cores[(Math.random() * cores.length) | 0] });
+      }
+      liga();
+    }
+
+    /* ---- d20 ---- */
+    var dragao = document.getElementById('dragao');
+    var botao = document.getElementById('rolar');
+    var numBotao = document.getElementById('rolarNum');
+    var balao = document.getElementById('balao');
+    var balaoNum = document.getElementById('balaoNum');
+    var balaoTxt = document.getElementById('balaoTxt');
+    var rolando = false, esconde = null;
+
+    function frase(n) {
+      if (n === 20) return 'Crítico! A taverna comemora.';
+      if (n === 1) return 'Falha crítica. Acontece até com dragões.';
+      if (n >= 15) return 'Mandou bem! Segue a aventura.';
+      if (n >= 8) return 'Passou raspando. Bora!';
+      return 'Não foi dessa vez. Role de novo.';
+    }
+    function anima(classe) {
+      dragao.classList.remove('pula', 'treme');
+      void dragao.offsetWidth;
+      dragao.classList.add(classe);
+    }
+    function termina(n) {
+      numBotao.textContent = n;
+      balaoNum.textContent = n;
+      balaoTxt.textContent = frase(n);
+      balao.classList.add('aberto');
+      if (!reduz) { anima(n === 1 ? 'treme' : 'pula'); }
+      if (n === 20) explode();
+      clearTimeout(esconde);
+      esconde = setTimeout(function () { balao.classList.remove('aberto'); }, 4200);
+      botao.classList.remove('girando');
+      rolando = false;
+    }
+    function rola() {
+      if (rolando) return;
+      rolando = true;
+      var final = 1 + Math.floor(Math.random() * 20);
+      if (reduz) { termina(final); return; }
+      botao.classList.add('girando');
+      var passos = 0;
+      var iv = setInterval(function () {
+        numBotao.textContent = 1 + Math.floor(Math.random() * 20);
+        if (++passos >= 9) { clearInterval(iv); termina(final); }
+      }, 60);
+    }
+    botao.addEventListener('click', rola);
+    dragao.addEventListener('click', rola);
+  })();
+</script>
 </body>
 </html>
