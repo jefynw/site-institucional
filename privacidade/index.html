@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de Privacidade · Bolso Arcano</title>
+<meta name="description" content="Como o aplicativo Bolso Arcano coleta, usa e protege seus dados.">
+<meta name="theme-color" content="#3e6921">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<script>(function(){var t=null;try{t=localStorage.getItem('tema')}catch(e){}if(t!=='claro'&&t!=='escuro'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'escuro':'claro'}document.documentElement.setAttribute('data-tema',t)})();</script>
+<style>
+  :root{--bg:#fbf9ec;--surface:#f4efdc;--text:#211c00;--muted:#5e5a3f;--line:#d4ceb4;--primary:#3e6921;--creme:#f4efdc;--marca:#f6e27a}
+  :root[data-tema="escuro"]{--bg:#181300;--surface:#231e0a;--text:#ece3c0;--muted:#c3b97e;--line:#3b3520;--primary:#a3d57e;--marca:#5b4f12}
+  @media (prefers-color-scheme:dark){:root:not([data-tema]){--bg:#181300;--surface:#231e0a;--text:#ece3c0;--muted:#c3b97e;--line:#3b3520;--primary:#a3d57e;--marca:#5b4f12}}
+  *,*::before,*::after{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:"Roboto",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1.0625rem;line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:var(--primary)}
+  :focus-visible{outline:3px solid #a3d57e;outline-offset:3px;border-radius:6px}
+  .topo{position:sticky;top:0;z-index:10;background:#3e6921;color:var(--creme)}
+  .topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.7rem}
+  .marca{display:flex;align-items:center;gap:.75rem;text-decoration:none;color:inherit}
+  .marca img{width:40px;height:40px;border-radius:10px}
+  .marca b{font-size:1.2rem;font-weight:700}
+  .tema{appearance:none;border:0;cursor:pointer;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.12);color:var(--creme);display:grid;place-items:center}
+  .tema:hover{background:rgba(255,255,255,.22)}
+  .tema svg{width:22px;height:22px}.tema .lua{display:none}
+  :root[data-tema="escuro"] .tema .sol{display:none}:root[data-tema="escuro"] .tema .lua{display:block}
+  .wrap{width:min(760px,100% - 2.5rem);margin-inline:auto}
+  main{padding-block:2.5rem 4rem}
+  h1{margin:0 0 .4rem;font-size:clamp(1.9rem,5vw,2.7rem);line-height:1.12;letter-spacing:-.01em;color:var(--primary)}
+  .meta{margin:0 0 2rem;color:var(--muted);font-size:.95rem}
+  h2{margin:2.4rem 0 .5rem;font-size:1.35rem;line-height:1.25;color:var(--primary)}
+  p,li{max-width:70ch}
+  ul{padding-left:1.25rem}li{margin:.3rem 0}
+  mark{background:var(--marca);color:var(--text);padding:0 .25em;border-radius:4px}
+  .aviso{background:var(--surface);border-left:4px solid var(--primary);padding:.8rem 1rem;border-radius:8px;margin:1.5rem 0}
+  footer{border-top:1px solid var(--line);padding-block:1.5rem 2.5rem;color:var(--muted);font-size:.95rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem}
+</style>
+</head>
+<body>
+<header class="topo"><div class="wrap">
+  <a class="marca" href="../" aria-label="Bolso Arcano, voltar ao site"><img src="../assets/icone.png" alt="" width="40" height="40"><b>Bolso Arcano</b></a>
+  <button class="tema" id="tema" type="button" aria-label="Alternar entre tema claro e escuro">
+    <svg class="sol" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M11 1h2v3h-2zM11 20h2v3h-2zM1 11h3v2H1zM20 11h3v2h-3zM4.2 5.6l1.4-1.4 2.1 2.1-1.4 1.4zM16.3 17.7l1.4-1.4 2.1 2.1-1.4 1.4zM4.2 18.4l2.1-2.1 1.4 1.4-2.1 2.1zM16.3 6.3l2.1-2.1 1.4 1.4-2.1 2.1z"/></svg>
+    <svg class="lua" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+  </button>
+</div></header>
+<main><div class="wrap">
+
+<h1>Política de Privacidade</h1>
+<p class="meta">Bolso Arcano · Versão 1.0 · Última atualização: 1 de dezembro de 2026</p>
+<div class="aviso">Esta política explica quais dados o aplicativo <strong>Bolso Arcano</strong> usa, por quê, e quais são os seus direitos. É a mesma política que você vê dentro do app, com alguns detalhes a mais. O app está em fase Alfa, então ela pode mudar conforme novos recursos forem criados.</div>
+
+<h2>1. Quem é o responsável</h2>
+<p>O Bolso Arcano é desenvolvido e mantido por Jefferson Martins de Oliveira (“nós”). Para qualquer assunto sobre privacidade, fale com a gente em <a href="mailto:bolsoarcano@gmail.com">bolsoarcano@gmail.com</a>.</p>
+
+<h2>2. Dados que coletamos</h2>
+<p>Durante o cadastro e o uso do Bolso Arcano, coletamos os dados necessários para a sua conta e a experiência social:</p>
+<ul>
+  <li><strong>Conta:</strong> nome de exibição, nome de usuário (@), e-mail e data de nascimento. Se você entra com o Google, recebemos também o nome, o e-mail e a foto da sua conta Google. A senha é gerenciada pelo Firebase Authentication (Google), e não temos acesso a ela em texto legível.</li>
+  <li><strong>Perfil:</strong> foto/avatar e biografia.</li>
+  <li><strong>Conteúdo que você cria:</strong> fichas de personagem, campanhas, blogs, comentários, interações e mensagens enviadas (privadas e de campanha), além das imagens que você envia.</li>
+  <li><strong>Configurações de privacidade:</strong> suas escolhas de visibilidade e contas que você bloqueou.</li>
+  <li><strong>Dados técnicos:</strong> um identificador do aparelho para enviar notificações (token do Firebase Cloud Messaging) e o resultado da verificação “Não sou um robô” (reCAPTCHA, do Google), usada contra abusos.</li>
+</ul>
+<p>O app usa o Google Analytics para Firebase para entender como ele é usado e corrigir problemas. Ele coleta dados de uso e do aparelho, como as telas acessadas, a versão do app e do Android, o modelo do aparelho, o país ou a região aproximada e um identificador da instalação do app. Esses dados não incluem o conteúdo das suas mensagens.</p>
+<p>Não coletamos sua localização precisa, seus contatos nem dados de pagamento.</p>
+
+<h2>3. Finalidade do uso dos dados</h2>
+<p>Usamos seus dados para autenticar sua conta, sincronizar suas fichas, campanhas e publicações na nuvem, permitir conversas privadas e de campanha, exibir perfis conforme a sua configuração de visibilidade, enviar as notificações solicitadas (via Firebase Cloud Messaging) e proteger a comunidade contra abusos e fraudes. Também usamos os dados para corrigir erros e melhorar o app.</p>
+<p>Não usamos seus dados para anúncios.</p>
+
+<h2>4. Armazenamento e segurança</h2>
+<p>Seus dados são processados com segurança em serviços em nuvem do Firebase (Authentication, Cloud Firestore e Storage) e mantidos em cache local criptografado pelo sistema do aparelho, para acesso rápido. Aplicamos regras de acesso rigorosas para proteger mensagens privadas, contas bloqueadas e denúncias. Nenhum sistema é 100% seguro, por isso recomendamos uma senha forte e exclusiva.</p>
+
+<h2>5. Controles de privacidade e direitos (LGPD)</h2>
+<p>Em “Configurações &amp; Privacidade”, você pode alternar entre perfil público ou privado, ocultar campanhas ativas, restringir quem envia mensagens, ocultar o status online, gerenciar contas bloqueadas e exportar um relatório em PDF com as mensagens que você enviou, na opção “Solicitações de Dados”.</p>
+<p>Pela Lei Geral de Proteção de Dados (Lei 13.709/2018), você também pode pedir: confirmação de que tratamos seus dados; acesso; correção; anonimização, bloqueio ou eliminação; portabilidade; informação sobre compartilhamento; e revogação de consentimento. Escreva para <a href="mailto:bolsoarcano@gmail.com">bolsoarcano@gmail.com</a>. Você pode ainda reclamar à Autoridade Nacional de Proteção de Dados (ANPD).</p>
+
+<h2>6. Compartilhamento de informações</h2>
+<p>Não vendemos seus dados pessoais. Informações do seu perfil público, postagens e participações em campanhas são visíveis aos usuários conforme as suas escolhas de privacidade. Mensagens privadas ficam visíveis só para os participantes da conversa.</p>
+<p>O Google (Firebase, Google Analytics para Firebase e reCAPTCHA) processa dados em nosso nome, como prestador de serviço. Também podemos compartilhar dados com autoridades quando houver obrigação legal ou ordem judicial.</p>
+
+<h2>7. Denúncias e moderação</h2>
+<p>Conteúdos denunciados podem ser analisados pela equipe de moderação, para a segurança da plataforma. Ao fazer uma denúncia, registramos quem denunciou, o conteúdo ou a pessoa denunciada e o motivo informado. A equipe de moderação só acessa o necessário para analisar o caso.</p>
+<p>Podemos guardar o registro de uma denúncia pelo tempo necessário para tratar o caso e cumprir obrigações legais, e compartilhá-lo com as autoridades quando a lei exigir.</p>
+
+<h2>8. Retenção e exclusão</h2>
+<p>Seus dados ficam armazenados enquanto sua conta estiver ativa, ou pelo tempo necessário para cumprir obrigações legais e garantir a integridade da comunidade. Você pode gerenciar ou encerrar seu acesso a qualquer momento.</p>
+<p>Para excluir sua conta e seus dados, envie um e-mail para <a href="mailto:bolsoarcano@gmail.com">bolsoarcano@gmail.com</a> a partir do endereço cadastrado no app, com o assunto “Excluir minha conta”. Em breve, você também poderá excluir a conta direto no app, em Configurações &amp; Privacidade &gt; Dados da conta. Apagamos ou anonimizamos seus dados pessoais, exceto o que formos obrigados a guardar por lei ou para tratar uma denúncia em andamento. Cópias de segurança dos prestadores podem levar um tempo adicional para serem removidas.</p>
+
+<h2>9. Crianças e adolescentes</h2>
+<p>O app é destinado a pessoas com 13 anos ou mais. Se soubermos que uma pessoa abaixo dessa idade criou uma conta, vamos excluí-la. Se você tem menos de 18 anos, peça a um responsável para ler esta política com você. Responsáveis podem entrar em contato em <a href="mailto:bolsoarcano@gmail.com">bolsoarcano@gmail.com</a>.</p>
+
+<h2>10. Transferência internacional</h2>
+<p>Os servidores do Google podem ficar fora do Brasil. Nesses casos, os dados são tratados de acordo com as garantias previstas na LGPD.</p>
+
+<h2>11. Mudanças nesta política</h2>
+<p>Quando mudarmos esta política, atualizaremos a versão e a data no topo e, se a mudança for importante, avisaremos dentro do app.</p>
+
+</div></main>
+<footer><div class="wrap">
+  <a href="../">Voltar ao site</a>
+  <a href="../privacidade/">Política de Privacidade</a>
+  <a href="../termos/">Termos de Uso</a>
+</div></footer>
+<script>document.getElementById('tema').addEventListener('click',function(){var r=document.documentElement,n=r.getAttribute('data-tema')==='escuro'?'claro':'escuro';r.setAttribute('data-tema',n);try{localStorage.setItem('tema',n)}catch(e){}});</script>
+</body>
+</html>
