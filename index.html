@@ -234,6 +234,27 @@
   :root[data-tema="escuro"] .cel .claro { display: none; }
   :root[data-tema="escuro"] .cel .escuro { display: block; }
 
+
+  /* Protótipo interativo */
+  .telas { flex-direction: column; align-items: center; gap: .9rem; }
+  .cel-grande { width: min(290px, 72vw); }
+  .tela-area { position: relative; aspect-ratio: 540 / 1200; background: #0d0b05; }
+  .tela-area img { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .18s ease; }
+  .tela-area img.troca { opacity: 0; }
+  .hots { position: absolute; inset: 0; }
+  .hot { position: absolute; padding: 0; border: 0; background: transparent; border-radius: 14px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .hot:hover { background: rgba(163, 213, 126, .22); }
+  .hot:focus-visible { outline: 3px solid var(--verde-claro); outline-offset: -3px; }
+  .com-dica .hot.nav::after { content: ""; position: absolute; inset: 14% 14%; border-radius: 50%; border: 2px solid var(--verde-claro); opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) { .com-dica .hot.nav::after { animation: ping 1.8s ease-out infinite; } }
+  @media (prefers-reduced-motion: reduce) { .com-dica .hot.nav::after { opacity: .8; } }
+  @keyframes ping { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(1.5); opacity: 0; } }
+  .proto-dica { margin: .25rem 0 0; font-size: .92rem; color: var(--muted); text-align: center; }
+  .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; max-width: 22rem; }
+  .chip { min-height: 38px; padding: 0 .95rem; border-radius: 999px; border: 1.5px solid var(--line); background: transparent; color: var(--text); font: inherit; font-size: .9rem; cursor: pointer; transition: background-color .2s, border-color .2s; }
+  .chip:hover { border-color: var(--primary); }
+  .chip[aria-pressed="true"] { background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-text); }
+
   /* Faixa Alfa (verde do app) */
   .alfa { background: #3e6921; color: var(--creme); }
   .alfa h2 { color: #e8f3d9; }
@@ -341,15 +362,15 @@
         </ul>
       </div>
 
-      <div class="telas" aria-label="Telas do aplicativo">
-        <figure class="cel" style="margin:0">
-          <img class="claro" src="assets/home-claro.webp" width="540" height="1200" loading="lazy" alt="Tela inicial do app no tema claro, com as Crônicas e Notícias e o feed de conexões">
-          <img class="escuro" src="assets/home-escuro.webp" width="540" height="1200" loading="lazy" alt="Tela inicial do app no tema escuro, com as Crônicas e Notícias e o feed de conexões">
-        </figure>
-        <figure class="cel" style="margin:0">
-          <img class="claro" src="assets/login-claro.webp" width="540" height="1397" loading="lazy" alt="Tela de entrada do app no tema claro: Iniciar Jornada">
-          <img class="escuro" src="assets/login-escuro.webp" width="540" height="1397" loading="lazy" alt="Tela de entrada do app no tema escuro: Iniciar Jornada">
-        </figure>
+      <div class="telas" id="proto" aria-label="Protótipo interativo do aplicativo">
+        <div class="cel cel-grande">
+          <div class="tela-area" id="telaArea">
+            <img id="telaImg" src="assets/app/inicio-claro.webp" width="540" height="1200" alt="Tela Início do app Bolso Arcano">
+            <div class="hots" id="hots"></div>
+          </div>
+        </div>
+        <p class="proto-dica" id="protoDica">Toque ou clique nos ícones do app para navegar.</p>
+        <div class="chips" id="chips" role="group" aria-label="Telas do app"></div>
       </div>
     </div>
   </section>
@@ -538,6 +559,100 @@
     }
     botao.addEventListener('click', rola);
     dragao.addEventListener('click', rola);
+  })();
+</script>
+
+<script>
+  /* Protótipo interativo: imagens do app + áreas clicáveis (porcentagens da imagem) */
+  (function () {
+    'use strict';
+    var raiz = document.documentElement;
+    var TELAS = {
+      inicio:      { nome: 'Início' },
+      buscar:      { nome: 'Buscar', voltar: 1 },
+      criar:       { nome: 'Criar', folha: 1 },
+      arsenal:     { nome: 'Meu Arsenal', voltar: 1, seg: 1, cartao: 'chat' },
+      personagens: { nome: 'Personagens', voltar: 1, seg: 1 },
+      chat:        { nome: 'Chat da mesa', voltar: 1 },
+      perfil:      { nome: 'Perfil', voltar: 1 }
+    };
+    var ORDEM = ['inicio', 'buscar', 'criar', 'arsenal', 'personagens', 'chat', 'perfil'];
+    var NAV = [['inicio', 0, 21.3], ['buscar', 21.3, 42.6], ['arsenal', 58.3, 78.7], ['perfil', 78.7, 100]];
+
+    var area = document.getElementById('telaArea'), img = document.getElementById('telaImg');
+    var hots = document.getElementById('hots'), chips = document.getElementById('chips');
+    var raizProto = document.getElementById('proto');
+    var atual = 'inicio', pilha = [], tocou = false;
+    var reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    raizProto.classList.add('com-dica');
+
+    function tema() { return raiz.getAttribute('data-tema') === 'escuro' ? 'escuro' : 'claro'; }
+    function fonte(id) { return 'assets/app/' + id + '-' + tema() + '.webp'; }
+    // se a imagem do tema escuro ainda não existir, mostra a versão clara em vez de ficar vazio
+    function poe(id) {
+      img.onerror = function () { img.onerror = null; img.src = 'assets/app/' + id + '-claro.webp'; };
+      img.src = fonte(id);
+    }
+    function area_(x, y, w, h, rotulo, acao, nav) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'hot' + (nav ? ' nav' : '');
+      b.style.cssText = 'left:' + x + '%;top:' + y + '%;width:' + w + '%;height:' + h + '%';
+      b.setAttribute('aria-label', rotulo);
+      b.addEventListener('click', acao);
+      hots.appendChild(b);
+    }
+    function monta(id) {
+      var t = TELAS[id]; hots.innerHTML = '';
+      if (t.folha) { area_(0, 0, 100, 58, 'Fechar', voltar); return; }
+      NAV.forEach(function (n) {
+        area_(n[1], 93.3, n[2] - n[1], 6.7, 'Ir para ' + TELAS[n[0]].nome, function () { ir(n[0]); }, true);
+      });
+      area_(42.6, 91.4, 14.8, 7.2, 'Criar', function () { ir('criar'); }, true);
+      if (t.voltar) area_(1.5, 4, 11, 5.5, 'Voltar', voltar);
+      if (t.seg) {
+        area_(5.2, 10.4, 44.8, 4.6, 'Campanhas', function () { ir('arsenal'); });
+        area_(50, 10.4, 44.4, 4.6, 'Personagens', function () { ir('personagens'); });
+      }
+      if (t.cartao) area_(5, 17.9, 90, 22.8, 'Abrir a campanha', function () { ir(t.cartao); });
+    }
+    function mostra(id) {
+      atual = id;
+      var novo = fonte(id), t = TELAS[id];
+      function aplica() {
+        poe(id); img.alt = 'Tela ' + t.nome + ' do app Bolso Arcano';
+        monta(id); marca();
+        img.classList.remove('troca');
+      }
+      if (reduz) { aplica(); return; }
+      img.classList.add('troca');
+      var pre = new Image(); var feito = false;
+      function ok() { if (feito) return; feito = true; setTimeout(aplica, 90); }
+      pre.onload = ok; pre.onerror = ok; pre.src = novo; if (pre.complete) ok();
+    }
+    function ir(id) {
+      if (id === atual) return;
+      pilha.push(atual); if (pilha.length > 20) pilha.shift();
+      if (!tocou) { tocou = true; raizProto.classList.remove('com-dica'); document.getElementById('protoDica').textContent = 'Use as setas e os botões do app, ou os atalhos abaixo.'; }
+      mostra(id);
+    }
+    function voltar() { mostra(pilha.length ? pilha.pop() : 'inicio'); }
+    function marca() {
+      Array.prototype.forEach.call(chips.children, function (c) { c.setAttribute('aria-pressed', c.dataset.id === atual ? 'true' : 'false'); });
+    }
+    ORDEM.forEach(function (id) {
+      var c = document.createElement('button');
+      c.type = 'button'; c.className = 'chip'; c.dataset.id = id; c.textContent = TELAS[id].nome;
+      c.setAttribute('aria-pressed', id === atual ? 'true' : 'false');
+      c.addEventListener('click', function () { ir(id); });
+      chips.appendChild(c);
+    });
+    monta(atual);
+    poe(atual);
+    new MutationObserver(function () { poe(atual); }).observe(raiz, { attributes: true, attributeFilter: ['data-tema'] });
+    // pré-carrega as outras telas do tema atual quando o navegador estiver livre
+    (window.requestIdleCallback || function (f) { setTimeout(f, 1500); })(function () {
+      ORDEM.forEach(function (id) { var p = new Image(); p.src = fonte(id); });
+    });
   })();
 </script>
 </body>
