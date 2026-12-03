@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abrir no Bolso Arcano</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Abra este link no aplicativo Bolso Arcano.">
+<meta name="theme-color" content="#3e6921">
+<meta property="og:title" content="Bolso Arcano">
+<meta property="og:description" content="Toda aventura começa em um lugar. Abra este link no app.">
+<meta property="og:image" content="https://bolsoarcano.com.br/assets/og.jpg">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<script>(function(){var t=null;try{t=localStorage.getItem('tema')}catch(e){}if(t!=='claro'&&t!=='escuro'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'escuro':'claro'}document.documentElement.setAttribute('data-tema',t)})();</script>
+<style>
+  :root{--bg:#fbf9ec;--surface:#f4efdc;--text:#211c00;--muted:#5e5a3f;--line:#d4ceb4;--primary:#3e6921;--brilho:#d0ded1;--btn-bg:#3e6921;--btn-text:#fff}
+  :root[data-tema="escuro"]{--bg:#181300;--surface:#231e0a;--text:#ece3c0;--muted:#c3b97e;--line:#3b3520;--primary:#a3d57e;--brilho:#26381e;--btn-bg:#a3d57e;--btn-text:#173801}
+  *,*::before,*::after{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:1.5rem;background:radial-gradient(70% 60% at 50% 20%,var(--brilho),transparent 70%),var(--bg);color:var(--text);font-family:"Roboto",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+  main{width:min(440px,100%);text-align:center}
+  .dragao{width:min(210px,55vw);height:auto;margin:0 auto .5rem;filter:drop-shadow(0 18px 18px rgba(0,0,0,.28))}
+  h1{margin:.25rem 0 .5rem;font-size:clamp(1.6rem,6vw,2.1rem);line-height:1.15;color:var(--primary)}
+  p{margin:.5rem 0;color:var(--muted)}
+  .botoes{display:grid;gap:.75rem;margin-top:1.5rem}
+  .btn{display:flex;align-items:center;justify-content:center;min-height:54px;padding:0 1.5rem;border-radius:999px;border:2px solid transparent;font:inherit;font-weight:500;text-decoration:none;cursor:pointer}
+  .btn-principal{background:var(--btn-bg);color:var(--btn-text)}
+  .btn-contorno{border-color:var(--primary);color:var(--primary);background:transparent}
+  .btn[hidden]{display:none}
+  .dica{font-size:.92rem;margin-top:1.25rem}
+  a{color:var(--primary)}
+  :focus-visible{outline:3px solid #a3d57e;outline-offset:3px;border-radius:8px}
+</style>
+</head>
+<body>
+<main>
+  <img class="dragao" src="../assets/dragao.webp" width="756" height="900" alt="Dragãozinho do Bolso Arcano">
+  <h1 id="titulo">Abrir no Bolso Arcano</h1>
+  <p id="texto">Este link foi feito para abrir dentro do aplicativo.</p>
+  <div class="botoes">
+    <a class="btn btn-principal" id="abrir" href="#" hidden>Abrir no app</a>
+    <a class="btn btn-contorno" id="baixar" href="../#alfa">Quero o app</a>
+    <a class="btn btn-contorno" href="../">Conhecer o Bolso Arcano</a>
+  </div>
+  <p class="dica" id="dica" hidden></p>
+</main>
+
+<script>
+  /* ===== CONFIGURAÇÃO ===== */
+  var CONFIG = {
+    pacote: 'SEU.PACKAGE.AQUI',   // applicationId do app (build.gradle)
+    esquema: 'bolsoarcano',       // esquema próprio, usado como reserva (bolsoarcano://abrir?t=...&id=...)
+    baixar: ''                    // link do app (Play Store ou APK). Vazio = leva para a seção "Alfa" do site
+  };
+
+  (function () {
+    'use strict';
+    var params = new URLSearchParams(location.search);
+    var tipo = (params.get('t') || '').toLowerCase();
+    var id = params.get('id') || '';
+    var valido = /^[A-Za-z0-9_-]{1,128}$/.test(id);
+
+    var nomes = {
+      campanha: ['Convite para uma campanha', 'Alguém quer você nessa mesa. Abra no app para ver a campanha.'],
+      perfil:   ['Um perfil no Bolso Arcano', 'Abra no app para ver este perfil.'],
+      post:     ['Uma publicação no Bolso Arcano', 'Abra no app para ler esta publicação.'],
+      blog:     ['Uma crônica do Bolso Arcano', 'Abra no app para ler esta crônica.']
+    };
+    var info = nomes[tipo];
+    if (info && valido) {
+      document.getElementById('titulo').textContent = info[0];
+      document.getElementById('texto').textContent = info[1];
+    }
+
+    if (CONFIG.baixar) {
+      var b = document.getElementById('baixar');
+      b.href = CONFIG.baixar; b.target = '_blank'; b.rel = 'noopener';
+    }
+
+    var android = /Android/i.test(navigator.userAgent);
+    var abrir = document.getElementById('abrir');
+    var dica = document.getElementById('dica');
+
+    if (android && valido && info) {
+      var qs = 't=' + encodeURIComponent(tipo) + '&id=' + encodeURIComponent(id);
+      // Intent do Android: abre o app; se não estiver instalado, volta para esta página
+      abrir.href = 'intent://bolsoarcano.com.br/abrir/?' + qs +
+        '#Intent;scheme=https;package=' + CONFIG.pacote +
+        ';S.browser_fallback_url=' + encodeURIComponent(location.href) + ';end';
+      abrir.hidden = false;
+    } else if (!android) {
+      dica.textContent = 'Abra este link no seu celular Android para entrar direto no app.';
+      dica.hidden = false;
+    } else if (!info || !valido) {
+      dica.textContent = 'Este link parece incompleto. Peça a quem enviou para compartilhar de novo.';
+      dica.hidden = false;
+    }
+  })();
+</script>
+</body>
+</html>
