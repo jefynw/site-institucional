@@ -1,0 +1,99 @@
+{
+  "version": "1.0",
+  "effectiveDate": "2026-12-01",
+  "title": "Termos e Condições de Uso",
+  "sections": [
+    {
+      "heading": "Apresentação",
+      "paragraphs": [
+        "Ao criar uma conta ou usar o Bolso Arcano, você concorda com estes termos e com a nossa Política de Privacidade. Se não concordar, não use o app."
+      ]
+    },
+    {
+      "heading": "1. Aceitação dos termos",
+      "paragraphs": [
+        "Ao criar uma conta ou utilizar o aplicativo Bolso Arcano, você concorda em cumprir estes Termos e Condições de Uso e a nossa Política de Privacidade. Caso não concorde com qualquer disposição, não utilize o aplicativo."
+      ]
+    },
+    {
+      "heading": "2. O que é o Bolso Arcano e a fase Alfa",
+      "paragraphs": [
+        "O Bolso Arcano é um aplicativo para jogadores e mestres de RPG de mesa se conectarem, organizarem campanhas, conversarem e compartilharem conteúdo. É mantido por Jefferson Martins de Oliveira. O app está em fase Alfa: recursos podem mudar, falhar ou ser removidos, e dados podem ser apagados durante o desenvolvimento. Não use o app como único lugar para guardar algo importante."
+      ]
+    },
+    {
+      "heading": "3. Elegibilidade e cadastro",
+      "paragraphs": [
+        "O Bolso Arcano é destinado a usuários com 13 anos de idade ou mais. Ao se cadastrar, você declara fornecer informações verdadeiras (nome de exibição, @usuário, data de nascimento e e-mail) e é responsável pela confidencialidade da sua senha e por todas as atividades realizadas em sua conta. Não é permitido se passar por outra pessoa."
+      ]
+    },
+    {
+      "heading": "4. Conteúdo gerado por usuários",
+      "paragraphs": [
+        "Você mantém os direitos sobre suas fichas de personagem, campanhas, postagens de blog, comentários e mensagens que criar. No entanto, ao publicar conteúdo público na comunidade, você concede ao Bolso Arcano permissão técnica para exibi-lo, armazená-lo e entregá-lo aos demais participantes de acordo com suas configurações de privacidade. Você garante que tem o direito de publicar o que publica.",
+        "Nomes, marcas e regras de sistemas de RPG de terceiros pertencem aos seus titulares. O Bolso Arcano não tem ligação com eles, a menos que isso seja dito expressamente."
+      ]
+    },
+    {
+      "heading": "5. Regras de convivência e conduta",
+      "paragraphs": [
+        "Não é permitido publicar conteúdo ilegal, discurso de ódio, assédio, exploração infantil, golpes, spam, dados pessoais de terceiros sem autorização ou material sexualmente explícito fora dos limites da comunidade. Também é proibido tentar invadir, sobrecarregar ou burlar o funcionamento e a segurança do app, e violar direitos autorais.",
+        "Cenas de violência e temas sombrios fazem parte de muitas histórias de RPG. Isso é aceito no contexto da ficção entre pessoas que concordaram em jogar, desde que não ultrapasse as regras acima."
+      ]
+    },
+    {
+      "heading": "6. Denúncias e moderação",
+      "paragraphs": [
+        "Você pode denunciar conteúdos e conversas. A equipe Sentinela analisa as denúncias e pode ocultar publicações, excluir comentários, suspender ou banir contas que violem estas regras. Em caso de suspeita de crime, podemos acionar as autoridades. O tratamento de dados nesses casos está descrito na Política de Privacidade."
+      ]
+    },
+    {
+      "heading": "7. Mesas e campanhas",
+      "paragraphs": [
+        "Mestres e jogadores são responsáveis pelas próprias campanhas e combinados. O Bolso Arcano é uma ferramenta de conexão e não participa nem se responsabiliza por sessões, encontros ou acordos feitos entre usuários, dentro ou fora do app."
+      ]
+    },
+    {
+      "heading": "8. Links externos e serviços de terceiros",
+      "paragraphs": [
+        "Publicações podem conter links para páginas externas. O Bolso Arcano exibe um aviso de saída antes da abertura no navegador padrão e não se responsabiliza pelo conteúdo, segurança ou práticas de privacidade de sites de terceiros."
+      ]
+    },
+    {
+      "heading": "9. Itens e moedas virtuais",
+      "paragraphs": [
+        "O Bolso Arcano poderá oferecer moedas ou itens virtuais. Quando isso acontecer, eles não terão valor em dinheiro fora do app, não poderão ser trocados ou vendidos entre usuários e poderão ser ajustados durante a fase Alfa. Estes termos serão atualizados antes do lançamento desse recurso."
+      ]
+    },
+    {
+      "heading": "10. Disponibilidade e alterações",
+      "paragraphs": [
+        "Podemos atualizar funcionalidades, aprimorar medidas de segurança ou revisar estes Termos periodicamente para refletir melhorias no aplicativo ou exigências legais. O uso contínuo após atualizações representa ciência dos novos termos. Fazemos o possível para manter o app no ar, mas não garantimos funcionamento sem interrupções ou erros, e podemos suspender ou encerrar o app ou partes dele."
+      ]
+    },
+    {
+      "heading": "11. Limite de responsabilidade",
+      "paragraphs": [
+        "O app é oferecido “como está”. Na medida permitida pela lei, não nos responsabilizamos por perdas decorrentes de falhas, indisponibilidade, perda de dados ou conteúdos publicados por outros usuários. Isso não afasta direitos que a lei garante a você."
+      ]
+    },
+    {
+      "heading": "12. Propriedade do app",
+      "paragraphs": [
+        "O nome, o logotipo, a arte, o design e o código do Bolso Arcano pertencem a Jefferson Martins de Oliveira. Não é permitido copiá-los ou usá-los sem autorização."
+      ]
+    },
+    {
+      "heading": "13. Encerramento",
+      "paragraphs": [
+        "Você pode parar de usar o app e pedir a exclusão da sua conta a qualquer momento, como explicado na Política de Privacidade. Podemos suspender ou encerrar contas que violem estes termos."
+      ]
+    },
+    {
+      "heading": "14. Lei aplicável e contato",
+      "paragraphs": [
+        "Estes termos seguem as leis do Brasil. Fica eleito o foro da comarca de Natal/RN, sem prejuízo do direito do consumidor de ajuizar ação no foro do seu domicílio. Dúvidas: bolsoarcano@gmail.com."
+      ]
+    }
+  ]
+}

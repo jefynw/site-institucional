@@ -1,0 +1,17 @@
+{
+  "version": "1.1",
+  "effectiveDate": "2026-12-02",
+  "requiresReacceptance": false,
+  "changelog": [
+    {
+      "version": "1.1",
+      "date": "2026-12-02",
+      "summary": "Política de Privacidade atualizada: mais detalhes sobre os dados coletados, exclusão de conta pelo app e pelo formulário, e proteção do e-mail de contas banidas que são excluídas."
+    },
+    {
+      "version": "1.0",
+      "date": "2026-12-01",
+      "summary": "Primeira versão dos Termos e da Política publicada no site."
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "version": "1.1",
+  "effectiveDate": "2026-12-02",
+  "title": "Política de Privacidade",
+  "sections": [
+    {
+      "heading": "Apresentação",
+      "paragraphs": [
+        "Esta política explica quais dados o aplicativo Bolso Arcano usa, por quê, e quais são os seus direitos. É a mesma política que você vê dentro do app, com alguns detalhes a mais. O app está em fase Alfa, então ela pode mudar conforme novos recursos forem criados."
+      ]
+    },
+    {
+      "heading": "1. Quem é o responsável",
+      "paragraphs": [
+        "O Bolso Arcano é desenvolvido e mantido por Jefferson Martins de Oliveira (“nós”). Para qualquer assunto sobre privacidade, fale com a gente em bolsoarcano@gmail.com."
+      ]
+    },
+    {
+      "heading": "2. Dados que coletamos",
+      "paragraphs": [
+        "Durante o cadastro e o uso do Bolso Arcano, coletamos os dados necessários para a sua conta e a experiência social:",
+        "• Conta: nome de exibição, nome de usuário (@), e-mail e data de nascimento. Se você entra com o Google, recebemos também o nome, o e-mail e a foto da sua conta Google. A senha é gerenciada pelo Firebase Authentication (Google), e não temos acesso a ela em texto legível.",
+        "• Perfil: foto/avatar, biografia, pronomes e as preferências que você escolher informar no perfil.",
+        "• Atividade no app: status online e último acesso, indicador de digitação nas conversas, e quem você segue e quem segue você.",
+        "• Conteúdo que você cria: fichas de personagem, campanhas, blogs, comentários, interações e mensagens enviadas (privadas e de campanha), além das imagens que você envia.",
+        "• Configurações de privacidade: suas escolhas de visibilidade e contas que você bloqueou.",
+        "• Dados técnicos: identificadores para enviar notificações e fazer o app funcionar (token do Firebase Cloud Messaging e ID de instalação do Firebase).",
+        "O app não usa ferramentas de análise de uso nem de publicidade.",
+        "Não coletamos sua localização precisa, seus contatos nem dados de pagamento."
+      ]
+    },
+    {
+      "heading": "3. Finalidade do uso dos dados",
+      "paragraphs": [
+        "Usamos seus dados para autenticar sua conta, sincronizar suas fichas, campanhas e publicações na nuvem, permitir conversas privadas e de campanha, exibir perfis e o status online conforme as suas configurações de visibilidade, enviar as notificações solicitadas (via Firebase Cloud Messaging) e proteger a comunidade contra abusos e fraudes. Também usamos os dados para corrigir erros e melhorar o app.",
+        "Não usamos seus dados para anúncios."
+      ]
+    },
+    {
+      "heading": "4. Armazenamento e segurança",
+      "paragraphs": [
+        "Seus dados são processados com segurança em serviços em nuvem do Firebase (Authentication, Cloud Firestore e Storage) e mantidos em cache local criptografado pelo sistema do aparelho, para acesso rápido. Aplicamos regras de acesso rigorosas para proteger mensagens privadas, contas bloqueadas e denúncias. Nenhum sistema é 100% seguro, por isso recomendamos uma senha forte e exclusiva."
+      ]
+    },
+    {
+      "heading": "5. Controles de privacidade e direitos (LGPD)",
+      "paragraphs": [
+        "Em “Configurações & Privacidade”, você pode alternar entre perfil público ou privado, ocultar campanhas ativas, restringir quem envia mensagens, ocultar o status online, gerenciar contas bloqueadas e exportar um relatório em PDF com as mensagens que você enviou, na opção “Solicitações de Dados”.",
+        "Pela Lei Geral de Proteção de Dados (Lei 13.709/2018), você também pode pedir: confirmação de que tratamos seus dados; acesso; correção; anonimização, bloqueio ou eliminação; portabilidade; informação sobre compartilhamento; e revogação de consentimento. Escreva para bolsoarcano@gmail.com. Você pode ainda reclamar à Autoridade Nacional de Proteção de Dados (ANPD)."
+      ]
+    },
+    {
+      "heading": "6. Compartilhamento de informações",
+      "paragraphs": [
+        "Não vendemos seus dados pessoais. Informações do seu perfil público, postagens e participações em campanhas são visíveis aos usuários conforme as suas escolhas de privacidade. Mensagens privadas ficam visíveis só para os participantes da conversa.",
+        "O Google (Firebase) processa dados em nosso nome, como prestador de serviço. Também podemos compartilhar dados com autoridades quando houver obrigação legal ou ordem judicial."
+      ]
+    },
+    {
+      "heading": "7. Denúncias e moderação",
+      "paragraphs": [
+        "Conteúdos denunciados podem ser analisados pela equipe de moderação, para a segurança da plataforma. Ao fazer uma denúncia, registramos quem denunciou, o conteúdo ou a pessoa denunciada e o motivo informado. A equipe de moderação só acessa o necessário para analisar o caso.",
+        "Podemos guardar o registro de uma denúncia pelo tempo necessário para tratar o caso e cumprir obrigações legais, e compartilhá-lo com as autoridades quando a lei exigir."
+      ]
+    },
+    {
+      "heading": "8. Retenção e exclusão",
+      "paragraphs": [
+        "Seus dados ficam armazenados enquanto sua conta estiver ativa, ou pelo tempo necessário para cumprir obrigações legais e garantir a integridade da comunidade. Você pode gerenciar ou encerrar seu acesso a qualquer momento.",
+        "Você pode excluir sua conta no próprio app, em Configurações & Privacidade > Dados da conta. Também é possível pedir a exclusão pelo formulário de exclusão de conta (https://forms.gle/9m6EA5NWuqYK53Et6), sem precisar abrir o app. Atendemos os pedidos feitos pelo formulário em até 30 dias e avisamos você por e-mail. As respostas do formulário são apagadas depois que o pedido é atendido.",
+        "Ao excluir a conta, apagamos ou anonimizamos seus dados pessoais, exceto o que formos obrigados a guardar por lei ou para tratar uma denúncia em andamento. Cópias de segurança dos prestadores podem levar um tempo adicional para serem removidas.",
+        "Se uma conta que foi banida for excluída, guardamos o e-mail dela de forma criptografada e com hash (uma versão embaralhada e irreversível do endereço), apenas para evitar que o banimento seja burlado com uma nova conta."
+      ]
+    },
+    {
+      "heading": "9. Crianças e adolescentes",
+      "paragraphs": [
+        "O app é destinado a pessoas com 13 anos ou mais. Se soubermos que uma pessoa abaixo dessa idade criou uma conta, vamos excluí-la. Se você tem menos de 18 anos, peça a um responsável para ler esta política com você. Responsáveis podem entrar em contato em bolsoarcano@gmail.com."
+      ]
+    },
+    {
+      "heading": "10. Transferência internacional",
+      "paragraphs": [
+        "Os servidores do Google podem ficar fora do Brasil. Nesses casos, os dados são tratados de acordo com as garantias previstas na LGPD."
+      ]
+    },
+    {
+      "heading": "11. Mudanças nesta política",
+      "paragraphs": [
+        "Quando mudarmos esta política, atualizaremos a versão e a data no topo e, se a mudança for importante, avisaremos dentro do app."
+      ]
+    }
+  ]
+}
