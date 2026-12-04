@@ -211,8 +211,6 @@
   h2 { margin: 0 0 .75rem; font-size: clamp(1.8rem, 4.5vw, 2.6rem); line-height: 1.12; letter-spacing: -.01em; color: var(--primary); font-weight: 700; }
   .lead { margin: 0; color: var(--muted); max-width: 34rem; }
 
-  .dentro .wrap { display: grid; gap: 3rem; }
-  @media (min-width: 900px) { .dentro .wrap { grid-template-columns: 1fr 1fr; align-items: start; gap: 4rem; } .telas { position: sticky; top: 6rem; } }
 
   .lista { list-style: none; margin: 2rem 0 0; padding: 0; }
   .lista li { padding: 1.15rem 0 1.15rem 1.25rem; border-top: 1px solid var(--line); border-left: 4px solid var(--primary); margin-bottom: -1px; }
@@ -221,39 +219,77 @@
   .lista p { margin: 0; color: var(--muted); font-size: 1rem; }
   .breve { display: inline-block; margin-left: .5rem; padding: .05rem .6rem; font-size: .8rem; font-weight: 500; border-radius: 999px; background: var(--surface-2); color: var(--primary); vertical-align: middle; }
 
-  /* Celulares */
-  .telas { display: flex; justify-content: center; align-items: flex-start; gap: 1.25rem; padding-block: 1rem; }
-  .cel {
-    width: min(230px, 42vw);
-    border: 8px solid #0d0b05; border-radius: 34px; overflow: hidden;
-    background: #0d0b05; box-shadow: var(--sombra);
+  /* Palco: celular nas mãos do dragão (anima com a rolagem) */
+  .palco-pov { position: relative; padding: 0; }
+  .palco-pov.anima { height: 260svh; }
+  .pov-fixo { position: relative; display: grid; align-items: center; overflow: hidden; padding-block: 3.5rem; min-height: 100svh; }
+  .palco-pov.anima .pov-fixo { position: sticky; top: 0; height: 100svh; padding-block: 4.5rem 0; min-height: 0; }
+  .pov-grade { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; width: min(1080px, 100% - 2.5rem); margin-inline: auto; justify-items: center; align-items: center; }
+  .pov-grade > * { min-width: 0; max-width: 100%; }
+  .pov-texto { text-align: center; }
+  .pov-texto h2 { font-size: clamp(1.6rem, 6vw, 2.6rem); }
+  .pov-texto .lead { margin-inline: auto; }
+  @media (max-height: 720px) { .pov-texto .lead { display: none; } }
+  @media (min-width: 900px) {
+    .pov-grade { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; justify-items: start; }
+    .pov-texto { text-align: left; }
+    .pov-texto .lead { margin-inline: 0; }
+    .pov-celular { justify-self: center; }
   }
-  .cel + .cel { margin-top: 3.5rem; }
-  .cel img { width: 100%; height: auto; }
-  .cel .claro { display: block; } .cel .escuro { display: none; }
-  :root[data-tema="escuro"] .cel .claro { display: none; }
-  :root[data-tema="escuro"] .cel .escuro { display: block; }
-
-
-  /* Protótipo interativo */
-  .telas { flex-direction: column; align-items: center; gap: .9rem; }
-  .cel-grande { width: min(290px, 72vw); }
-  .tela-area { position: relative; aspect-ratio: 540 / 1200; background: #0d0b05; }
-  .tela-area img { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .18s ease; }
-  .tela-area img.troca { opacity: 0; }
-  .hots { position: absolute; inset: 0; }
-  .hot { position: absolute; padding: 0; border: 0; background: transparent; border-radius: 14px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-  .hot:hover { background: rgba(163, 213, 126, .22); }
-  .hot:focus-visible { outline: 3px solid var(--verde-claro); outline-offset: -3px; }
-  .com-dica .hot.nav::after { content: ""; position: absolute; inset: 14% 14%; border-radius: 50%; border: 2px solid var(--verde-claro); opacity: 0; }
-  @media (prefers-reduced-motion: no-preference) { .com-dica .hot.nav::after { animation: ping 1.8s ease-out infinite; } }
-  @media (prefers-reduced-motion: reduce) { .com-dica .hot.nav::after { opacity: .8; } }
-  @keyframes ping { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(1.5); opacity: 0; } }
-  .proto-dica { margin: .25rem 0 0; font-size: .92rem; color: var(--muted); text-align: center; }
-  .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; max-width: 22rem; }
+  .pov-celular { display: grid; justify-items: center; }
+  .proto-dica { margin: .9rem 0 0; font-size: .95rem; color: var(--muted); min-height: 1.5em; }
+  .chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .75rem; opacity: 0; pointer-events: none; transition: opacity .4s; }
+  .palco-pov.aberta .chips { opacity: 1; pointer-events: auto; }
+  @media (max-width: 899px) { .chips { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; max-width: 100%; padding-bottom: .25rem; scrollbar-width: none; } .chips::-webkit-scrollbar { display: none; } .chip { flex: none; } }
   .chip { min-height: 38px; padding: 0 .95rem; border-radius: 999px; border: 1.5px solid var(--line); background: transparent; color: var(--text); font: inherit; font-size: .9rem; cursor: pointer; transition: background-color .2s, border-color .2s; }
   .chip:hover { border-color: var(--primary); }
   .chip[aria-pressed="true"] { background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-text); }
+
+  .mao-pov { --w: min(clamp(150px, 44vw, 210px), calc((100svh - 260px) / 2.15)); --sobe: 0;
+    position: relative; width: var(--w); aspect-ratio: 200 / 425; will-change: transform; transform-origin: 85% 100%;
+    transform: translate3d(0, calc(var(--sobe) * 80svh), 0) rotate(calc(var(--sobe) * 9deg)); }
+  .mao-pov > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .mao-atras { z-index: 0; } .mao-frente { z-index: 2; }
+  .caixa { position: absolute; inset: 0; z-index: 1; padding: 4%; border-radius: 15% / 7%;
+    background: linear-gradient(160deg, #56dc3a, #3cc524);
+    box-shadow: inset 0 0 0 1.5px rgba(5, 60, 0, .4), var(--sombra); }
+  .botao-lado { position: absolute; right: -4px; top: 44%; width: 5px; height: 8.5%; border-radius: 0 3px 3px 0; background: #35b81e; box-shadow: inset 0 0 0 1px rgba(5, 60, 0, .55); transition: transform .12s; }
+  .palco-pov.aperta .botao-lado { transform: translateX(-3px); }
+  .polegar { transition: transform .18s cubic-bezier(.3, 1.4, .5, 1); }
+  .palco-pov.aperta .polegar { transform: translateX(-4px); }
+  .ondas { opacity: 0; transition: opacity .1s; }
+  .palco-pov.aperta .ondas { opacity: 1; }
+
+  .tela-area { position: relative; width: 100%; height: 100%; border-radius: 11% / 5%; overflow: hidden; background: #000; }
+  .tela-area > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .18s ease; }
+  .tela-area > img.troca { opacity: 0; }
+  .hots { position: absolute; inset: 0; pointer-events: none; }
+  .palco-pov.aberta .hots { pointer-events: auto; }
+  .hot { position: absolute; padding: 0; border: 0; background: transparent; border-radius: 14px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .hot:hover { background: rgba(163, 213, 126, .22); }
+  .hot:focus-visible { outline: 3px solid var(--verde-claro); outline-offset: -3px; }
+  .palco-pov.aberta.com-dica .hot.nav::after { content: ""; position: absolute; inset: 14% 14%; border-radius: 50%; border: 2px solid var(--verde-claro); opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) { .palco-pov.aberta.com-dica .hot.nav::after { animation: ping 1.8s ease-out infinite; } }
+  @media (prefers-reduced-motion: reduce) { .palco-pov.aberta.com-dica .hot.nav::after { opacity: .8; } }
+  @keyframes ping { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(1.5); opacity: 0; } }
+
+  .tela-bloq { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: .3rem; text-align: center; color: #ece3c0;
+    background: radial-gradient(120% 70% at 50% 25%, #2f4d24, #0e180a 72%); opacity: 0; transition: opacity .35s; pointer-events: none; }
+  .tela-bloq img { width: 34%; height: auto; border-radius: 22%; margin-bottom: calc(var(--w) * .05); }
+  .tela-bloq .hora { font-size: calc(var(--w) * .21); line-height: 1; font-weight: 500; letter-spacing: -.02em; }
+  .tela-bloq .data { font-size: calc(var(--w) * .062); opacity: .8; }
+  .tela-bloq .data::first-letter { text-transform: uppercase; }
+  .tela-off { position: absolute; inset: 0; background: linear-gradient(135deg, #050505, #151515 44%, #070707 45%, #0f0f0f); transition: opacity .3s; pointer-events: none; }
+  .palco-pov.ligada .tela-off { opacity: 0; }
+  .palco-pov.ligada .tela-bloq { opacity: 1; animation: acende .6s ease-out; }
+  .palco-pov.aberta .tela-bloq { opacity: 0; animation: none; }
+  @keyframes acende { from { filter: brightness(2.4); } to { filter: brightness(1); } }
+
+  .recursos { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+  .lista-2col { display: grid; gap: 0 3rem; }
+  @media (min-width: 760px) { .lista-2col { grid-template-columns: 1fr 1fr; } .lista-2col li:nth-last-child(2) { border-bottom: 1px solid var(--line); } }
+  @media (prefers-reduced-motion: reduce) { .mao-pov { transform: translate3d(0, calc(var(--sobe) * 80svh), 0); } }
+  .palco-pov:not(.aberta) .mao-pov { cursor: pointer; }
 
   /* Faixa Alfa (verde do app) */
   .alfa { background: #3e6921; color: var(--creme); }
@@ -329,12 +365,46 @@
   </div>
 
   <!-- O APP POR DENTRO -->
-  <section class="dentro" id="dentro">
+  <section class="palco-pov" id="dentro">
+    <div class="pov-fixo">
+      <div class="pov-grade">
+        <div class="pov-texto">
+          <h2>A taverna está aberta</h2>
+          <p class="lead">Tudo o que a sua mesa precisa para se encontrar, combinar a próxima sessão e continuar a história entre uma partida e outra.</p>
+          <p class="proto-dica" id="protoDica">Role a página (ou toque no celular) para o dragão desbloqueá-lo.</p>
+          <div class="chips" id="chips" role="group" aria-label="Telas do app"></div>
+        </div>
+        <div class="pov-celular">
+          <div class="mao-pov" id="maoPov">
+            <svg class="mao-atras" viewBox="0 0 200 425" aria-hidden="true" focusable="false"></svg>
+            <div class="caixa">
+              <span class="botao-lado"></span>
+              <div class="tela-area" id="telaArea">
+                <img id="telaImg" src="assets/app/inicio-claro.webp" width="540" height="1200" alt="Tela Início do app Bolso Arcano">
+                <div class="hots" id="hots"></div>
+                <div class="tela-bloq" aria-hidden="true">
+                  <img src="assets/icone.png" width="192" height="192" alt="">
+                  <div class="hora" id="lockHora">09:41</div>
+                  <div class="data" id="lockData"></div>
+                </div>
+                <div class="tela-off" aria-hidden="true"></div>
+              </div>
+            </div>
+            <svg class="mao-frente" viewBox="0 0 200 425" aria-hidden="true" focusable="false">
+              <image class="dedos" href="assets/mao/dedos.webp" x="-55.3" y="146.2" width="93.9" height="216.4" preserveAspectRatio="none"/>
+              <image class="polegar" href="assets/mao/braco.webp" x="59.1" y="206.6" width="332.5" height="458.7" preserveAspectRatio="none"/>
+              <g class="ondas" fill="none" stroke="#6bdc4a" stroke-width="2.4" stroke-linecap="round"><path d="M 246 182 l 9 -6 M 248 198 l 11 0 M 246 214 l 9 6"/></g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="recursos" id="recursos">
     <div class="wrap">
-      <div>
-        <h2>A taverna está aberta</h2>
-        <p class="lead">Tudo o que a sua mesa precisa para se encontrar, combinar a próxima sessão e continuar a história entre uma partida e outra.</p>
-        <ul class="lista">
+      <h2>O que você encontra por lá</h2>
+      <ul class="lista lista-2col">
           <li>
             <h3>Crônicas &amp; Notícias</h3>
             <p>As novidades do app e os posts do blog já na tela inicial.</p>
@@ -360,18 +430,6 @@
             <p>Um cantinho animado para o grupo se reunir e falar sobre interesses em comum.</p>
           </li>
         </ul>
-      </div>
-
-      <div class="telas" id="proto" aria-label="Protótipo interativo do aplicativo">
-        <div class="cel cel-grande">
-          <div class="tela-area" id="telaArea">
-            <img id="telaImg" src="assets/app/inicio-claro.webp" width="540" height="1200" alt="Tela Início do app Bolso Arcano">
-            <div class="hots" id="hots"></div>
-          </div>
-        </div>
-        <p class="proto-dica" id="protoDica">Toque ou clique nos ícones do app para navegar.</p>
-        <div class="chips" id="chips" role="group" aria-label="Telas do app"></div>
-      </div>
     </div>
   </section>
 
@@ -563,10 +621,15 @@
 </script>
 
 <script>
-  /* Protótipo interativo: imagens do app + áreas clicáveis (porcentagens da imagem) */
+  /* Palco do celular: a mão do dragão sobe com a rolagem, aperta o botão e a tela liga */
   (function () {
     'use strict';
     var raiz = document.documentElement;
+    var reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var pov = document.getElementById('pov') || document.getElementById('dentro');
+    var dica = document.getElementById('protoDica');
+
+    /* ---- Protótipo: telas e áreas clicáveis (porcentagens da imagem) ---- */
     var TELAS = {
       inicio:      { nome: 'Início' },
       buscar:      { nome: 'Buscar', voltar: 1 },
@@ -578,17 +641,12 @@
     };
     var ORDEM = ['inicio', 'buscar', 'criar', 'arsenal', 'personagens', 'chat', 'perfil'];
     var NAV = [['inicio', 0, 21.3], ['buscar', 21.3, 42.6], ['arsenal', 58.3, 78.7], ['perfil', 78.7, 100]];
-
-    var area = document.getElementById('telaArea'), img = document.getElementById('telaImg');
-    var hots = document.getElementById('hots'), chips = document.getElementById('chips');
-    var raizProto = document.getElementById('proto');
+    var img = document.getElementById('telaImg'), hots = document.getElementById('hots'), chips = document.getElementById('chips');
     var atual = 'inicio', pilha = [], tocou = false;
-    var reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    raizProto.classList.add('com-dica');
+    pov.classList.add('com-dica');
 
     function tema() { return raiz.getAttribute('data-tema') === 'escuro' ? 'escuro' : 'claro'; }
     function fonte(id) { return 'assets/app/' + id + '-' + tema() + '.webp'; }
-    // se a imagem do tema escuro ainda não existir, mostra a versão clara em vez de ficar vazio
     function poe(id) {
       img.onerror = function () { img.onerror = null; img.src = 'assets/app/' + id + '-claro.webp'; };
       img.src = fonte(id);
@@ -625,14 +683,14 @@
       }
       if (reduz) { aplica(); return; }
       img.classList.add('troca');
-      var pre = new Image(); var feito = false;
+      var pre = new Image(), feito = false;
       function ok() { if (feito) return; feito = true; setTimeout(aplica, 90); }
       pre.onload = ok; pre.onerror = ok; pre.src = novo; if (pre.complete) ok();
     }
     function ir(id) {
       if (id === atual) return;
       pilha.push(atual); if (pilha.length > 20) pilha.shift();
-      if (!tocou) { tocou = true; raizProto.classList.remove('com-dica'); document.getElementById('protoDica').textContent = 'Use as setas e os botões do app, ou os atalhos abaixo.'; }
+      if (!tocou) { tocou = true; pov.classList.remove('com-dica'); dica.textContent = 'Use os botões do app ou os atalhos acima.'; }
       mostra(id);
     }
     function voltar() { mostra(pilha.length ? pilha.pop() : 'inicio'); }
@@ -646,13 +704,64 @@
       c.addEventListener('click', function () { ir(id); });
       chips.appendChild(c);
     });
-    monta(atual);
-    poe(atual);
+    monta(atual); poe(atual);
     new MutationObserver(function () { poe(atual); }).observe(raiz, { attributes: true, attributeFilter: ['data-tema'] });
-    // pré-carrega as outras telas do tema atual quando o navegador estiver livre
     (window.requestIdleCallback || function (f) { setTimeout(f, 1500); })(function () {
       ORDEM.forEach(function (id) { var p = new Image(); p.src = fonte(id); });
     });
+
+    /* ---- Tela de bloqueio: hora e data de verdade ---- */
+    var hEl = document.getElementById('lockHora'), dEl = document.getElementById('lockData');
+    function relogio() {
+      var d = new Date();
+      hEl.textContent = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+      dEl.textContent = d.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }).toLowerCase();
+    }
+    relogio(); setInterval(relogio, 30000);
+
+    /* ---- Rolagem: mão sobe; aperta o botão; tela liga; app destravado ---- */
+    var mao = document.getElementById('maoPov'), estado = {}, espera = false, vManual = null, yToque = 0, tw = false;
+    function troca(cls, on) {
+      if (estado[cls] === on) return; estado[cls] = on; pov.classList.toggle(cls, on);
+      if (cls === 'aberta' && !tocou) dica.textContent = on ? 'Toque nos ícones do app para navegar.' : 'Role a página (ou toque no celular) para o dragão desbloqueá-lo.';
+    }
+    function quadro() {
+      espera = false;
+      var r = pov.getBoundingClientRect(), total = Math.max(1, r.height - window.innerHeight);
+      var v = Math.min(1, Math.max(0, -r.top / total));
+      if (vManual !== null && Math.abs(window.pageYOffset - yToque) > 60) vManual = null;
+      if (vManual !== null) v = vManual;
+      var s = Math.min(1, v / 0.40), e = 1 - Math.pow(1 - s, 3);
+      mao.style.setProperty('--sobe', (1 - e).toFixed(4));
+      troca('aperta', v >= 0.46 && v < 0.60);
+      troca('ligada', v >= 0.52);
+      troca('aberta', v >= 0.72);
+    }
+    function tocar() {
+      if (estado.aberta || tw) return;
+      var r = pov.getBoundingClientRect(), total = Math.max(1, r.height - window.innerHeight);
+      var ini = Math.min(1, Math.max(0, -r.top / total)), t0 = performance.now();
+      if (ini >= 0.8) return;
+      yToque = window.pageYOffset; tw = true;
+      (function passo(t) {
+        var k = Math.min(1, (t - t0) / 1800); vManual = ini + (0.8 - ini) * k; quadro();
+        if (k < 1) requestAnimationFrame(passo); else tw = false;
+      })(t0);
+    }
+    mao.addEventListener('click', tocar);
+    function pede() { if (!espera) { espera = true; requestAnimationFrame(quadro); } }
+    {
+      pov.classList.add('anima'); mao.style.setProperty('--sobe', 1);
+      window.addEventListener('scroll', pede, { passive: true }); window.addEventListener('resize', pede);
+      quadro();
+      Array.prototype.forEach.call(document.querySelectorAll('a[href="#dentro"]'), function (a) {
+        a.addEventListener('click', function (ev) {
+          ev.preventDefault();
+          var topo = pov.getBoundingClientRect().top + window.pageYOffset;
+          window.scrollTo({ top: topo + (pov.offsetHeight - window.innerHeight) * 0.85, behavior: 'smooth' });
+        });
+      });
+    }
   })();
 </script>
 </body>
