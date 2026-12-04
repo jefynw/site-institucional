@@ -170,20 +170,23 @@
   @keyframes treme { 0%,100% { transform: rotate(0); } 20% { transform: rotate(-4deg); } 40% { transform: rotate(4deg); } 60% { transform: rotate(-3deg); } 80% { transform: rotate(2deg); } }
 
   .balao {
-    position: absolute; left: 50%; top: -1.2rem; z-index: 2;
-    transform: translate(-50%, 8px) scale(.9);
-    min-width: 12rem; max-width: 16rem; text-align: center;
-    background: var(--surface); color: var(--text);
-    border: 2px solid var(--primary); border-radius: 18px;
-    padding: .6rem 1rem .7rem;
+    position: absolute; left: 0; top: 2%; z-index: 2;
+    transform: translate(0, 8px) scale(.9); transform-origin: 0 0;
+    width: max-content; max-width: min(9.5rem, 42%); text-align: center;
+    background: color-mix(in srgb, var(--surface) 88%, transparent); color: var(--text);
+    border: 2px solid var(--primary); border-radius: 16px;
+    padding: .45rem .8rem .55rem;
     box-shadow: var(--sombra);
+    -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
     opacity: 0; pointer-events: none;
     transition: opacity .2s, transform .25s cubic-bezier(.3,1.6,.5,1);
   }
-  .balao.aberto { opacity: 1; transform: translate(-50%, 0) scale(1); }
-  .balao strong { display: block; font-size: 2rem; line-height: 1.1; color: var(--primary); }
-  .balao span { font-size: .95rem; line-height: 1.3; display: block; }
+  .balao.aberto { opacity: 1; transform: translate(0, 0) scale(1); }
+  .balao strong { display: block; font-size: 1.8rem; line-height: 1.1; color: var(--primary); }
+  .balao span { font-size: .85rem; line-height: 1.25; display: block; }
 
+  .rolar, .btn, .chip, .hot, .dragao, .tema { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+  .rolar:focus:not(:focus-visible), .dragao:focus:not(:focus-visible), .btn:focus:not(:focus-visible), .chip:focus:not(:focus-visible) { outline: none; }
   .rolar {
     margin-top: 1.25rem;
     display: inline-flex; align-items: center; gap: .7rem;
@@ -223,7 +226,7 @@
   .palco-pov { position: relative; padding: 0; }
   .palco-pov.anima { height: 260svh; }
   .pov-fixo { position: relative; display: grid; align-items: center; overflow: hidden; padding-block: 3.5rem; min-height: 100svh; }
-  .palco-pov.anima .pov-fixo { position: sticky; top: 0; height: 100svh; padding-block: 4.5rem 0; min-height: 0; }
+  .palco-pov.anima .pov-fixo { position: sticky; top: 0; height: 100vh; height: 100lvh; padding-block: 4.5rem 0; min-height: 0; }
   .pov-grade { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; width: min(1080px, 100% - 2.5rem); margin-inline: auto; justify-items: center; align-items: center; }
   .pov-grade > * { min-width: 0; max-width: 100%; }
   .pov-texto { text-align: center; }
@@ -245,7 +248,7 @@
   .chip:hover { border-color: var(--primary); }
   .chip[aria-pressed="true"] { background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-text); }
 
-  .mao-pov { --w: min(clamp(150px, 44vw, 210px), calc((100svh - 260px) / 2.15)); --sobe: 0;
+  .mao-pov { --w: min(clamp(160px, 50vw, 300px), calc((100svh - 240px) / 2.15)); --sobe: 0;
     position: relative; width: var(--w); aspect-ratio: 200 / 425; will-change: transform; transform-origin: 85% 100%;
     transform: translate3d(0, calc(var(--sobe) * 80svh), 0) rotate(calc(var(--sobe) * 9deg)); }
   .mao-pov > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
@@ -253,10 +256,10 @@
   .caixa { position: absolute; inset: 0; z-index: 1; padding: 4%; border-radius: 15% / 7%;
     background: linear-gradient(160deg, #56dc3a, #3cc524);
     box-shadow: inset 0 0 0 1.5px rgba(5, 60, 0, .4), var(--sombra); }
-  .botao-lado { position: absolute; right: -4px; top: 44%; width: 5px; height: 8.5%; border-radius: 0 3px 3px 0; background: #35b81e; box-shadow: inset 0 0 0 1px rgba(5, 60, 0, .55); transition: transform .12s; }
+  .botao-lado { position: absolute; right: -4px; top: 51%; width: 5px; height: 8%; border-radius: 0 3px 3px 0; background: #35b81e; box-shadow: inset 0 0 0 1px rgba(5, 60, 0, .55); transition: transform .12s; }
   .palco-pov.aperta .botao-lado { transform: translateX(-3px); }
-  .polegar { transition: transform .18s cubic-bezier(.3, 1.4, .5, 1); }
-  .palco-pov.aperta .polegar { transform: translateX(-4px); }
+  .polegar { transform-origin: 200px 425px; transition: transform .18s cubic-bezier(.3, 1.4, .5, 1); }
+  .palco-pov.aperta .polegar { transform: rotate(-1.6deg); }
   .ondas { opacity: 0; transition: opacity .1s; }
   .palco-pov.aperta .ondas { opacity: 1; }
 
@@ -393,7 +396,7 @@
             <svg class="mao-frente" viewBox="0 0 200 425" aria-hidden="true" focusable="false">
               <image class="dedos" href="assets/mao/dedos.webp" x="-55.3" y="146.2" width="93.9" height="216.4" preserveAspectRatio="none"/>
               <image class="polegar" href="assets/mao/braco.webp" x="59.1" y="206.6" width="332.5" height="458.7" preserveAspectRatio="none"/>
-              <g class="ondas" fill="none" stroke="#6bdc4a" stroke-width="2.4" stroke-linecap="round"><path d="M 246 182 l 9 -6 M 248 198 l 11 0 M 246 214 l 9 6"/></g>
+              <g class="ondas" fill="none" stroke="#6bdc4a" stroke-width="2.4" stroke-linecap="round"><path d="M 244 222 l 9 -6 M 246 237 l 11 0 M 244 252 l 9 6"/></g>
             </svg>
           </div>
         </div>
