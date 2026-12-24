@@ -1,6 +1,6 @@
 {
-  "version": "1.1",
-  "effectiveDate": "2026-12-02",
+  "version": "1.2",
+  "effectiveDate": "2026-12-22",
   "title": "Política de Privacidade",
   "sections": [
     {
@@ -21,8 +21,8 @@
         "Durante o cadastro e o uso do Bolso Arcano, coletamos os dados necessários para a sua conta e a experiência social:",
         "• Conta: nome de exibição, nome de usuário (@), e-mail e data de nascimento. Se você entra com o Google, recebemos também o nome, o e-mail e a foto da sua conta Google. A senha é gerenciada pelo Firebase Authentication (Google), e não temos acesso a ela em texto legível.",
         "• Perfil: foto/avatar, biografia, pronomes e as preferências que você escolher informar no perfil.",
-        "• Atividade no app: status online e último acesso, indicador de digitação nas conversas, e quem você segue e quem segue você.",
-        "• Conteúdo que você cria: fichas de personagem, campanhas, blogs, comentários, interações e mensagens enviadas (privadas e de campanha), além das imagens que você envia.",
+        "• Atividade no app: status online e último acesso, indicador de digitação nas conversas, quem você segue e quem segue você, e as denúncias que você envia.",
+        "• Conteúdo que você cria: fichas de personagem, campanhas, blogs, comentários e respostas, posts salvos, mensagens privadas, de grupo e de campanha, publicações e mensagens em guildas (chat e fórum), além das imagens que você envia, como fotos de perfil e ícones e capas de guildas.",
         "• Configurações de privacidade: suas escolhas de visibilidade e contas que você bloqueou.",
         "• Dados técnicos: identificadores para enviar notificações e fazer o app funcionar (token do Firebase Cloud Messaging e ID de instalação do Firebase).",
         "O app não usa ferramentas de análise de uso nem de publicidade.",
@@ -32,14 +32,14 @@
     {
       "heading": "3. Finalidade do uso dos dados",
       "paragraphs": [
-        "Usamos seus dados para autenticar sua conta, sincronizar suas fichas, campanhas e publicações na nuvem, permitir conversas privadas e de campanha, exibir perfis e o status online conforme as suas configurações de visibilidade, enviar as notificações solicitadas (via Firebase Cloud Messaging) e proteger a comunidade contra abusos e fraudes. Também usamos os dados para corrigir erros e melhorar o app.",
+        "Usamos seus dados para autenticar sua conta, sincronizar suas fichas, campanhas e publicações na nuvem, permitir conversas privadas, de grupo, de campanha e de guilda, exibir perfis e o status online conforme as suas configurações de visibilidade, enviar as notificações solicitadas (via Firebase Cloud Messaging) e proteger a comunidade contra abusos e fraudes, inclusive impedindo que contas banidas voltem a se cadastrar. Também usamos os dados para corrigir erros e melhorar o app.",
         "Não usamos seus dados para anúncios."
       ]
     },
     {
       "heading": "4. Armazenamento e segurança",
       "paragraphs": [
-        "Seus dados são processados com segurança em serviços em nuvem do Firebase (Authentication, Cloud Firestore e Storage) e mantidos em cache local criptografado pelo sistema do aparelho, para acesso rápido. Aplicamos regras de acesso rigorosas para proteger mensagens privadas, contas bloqueadas e denúncias. Nenhum sistema é 100% seguro, por isso recomendamos uma senha forte e exclusiva."
+        "Seus dados são processados em serviços em nuvem do Firebase (Authentication, Cloud Firestore, Storage e Cloud Messaging), com conexão criptografada (HTTPS), e mantidos em cache local criptografado pelo sistema do aparelho, para acesso rápido. Aplicamos regras de acesso para proteger mensagens privadas, contas bloqueadas e denúncias. Nenhum sistema é 100% seguro, por isso recomendamos uma senha forte e exclusiva."
       ]
     },
     {
@@ -52,7 +52,7 @@
     {
       "heading": "6. Compartilhamento de informações",
       "paragraphs": [
-        "Não vendemos seus dados pessoais. Informações do seu perfil público, postagens e participações em campanhas são visíveis aos usuários conforme as suas escolhas de privacidade. Mensagens privadas ficam visíveis só para os participantes da conversa.",
+        "Não vendemos seus dados pessoais. Informações do seu perfil público, postagens, guildas e participações em campanhas são visíveis aos usuários conforme as suas escolhas de privacidade. Mensagens privadas ficam visíveis só para os participantes da conversa.",
         "O Google (Firebase) processa dados em nosso nome, como prestador de serviço. Também podemos compartilhar dados com autoridades quando houver obrigação legal ou ordem judicial."
       ]
     },
@@ -60,7 +60,8 @@
       "heading": "7. Denúncias e moderação",
       "paragraphs": [
         "Conteúdos denunciados podem ser analisados pela equipe de moderação, para a segurança da plataforma. Ao fazer uma denúncia, registramos quem denunciou, o conteúdo ou a pessoa denunciada e o motivo informado. A equipe de moderação só acessa o necessário para analisar o caso.",
-        "Podemos guardar o registro de uma denúncia pelo tempo necessário para tratar o caso e cumprir obrigações legais, e compartilhá-lo com as autoridades quando a lei exigir."
+        "Nas guildas, a moderação pode ocultar mensagens e publicações de forma reversível: o conteúdo deixa de aparecer para os demais usuários, mas o texto original é mantido para que a equipe possa rever a decisão.",
+        "Também guardamos o registro das punições aplicadas. Podemos guardar o registro de uma denúncia pelo tempo necessário para tratar o caso e cumprir obrigações legais, e compartilhá-lo com as autoridades quando a lei exigir."
       ]
     },
     {
@@ -68,7 +69,7 @@
       "paragraphs": [
         "Seus dados ficam armazenados enquanto sua conta estiver ativa, ou pelo tempo necessário para cumprir obrigações legais e garantir a integridade da comunidade. Você pode gerenciar ou encerrar seu acesso a qualquer momento.",
         "Você pode excluir sua conta no próprio app, em Configurações & Privacidade > Dados da conta. Também é possível pedir a exclusão pelo formulário de exclusão de conta (https://forms.gle/9m6EA5NWuqYK53Et6), sem precisar abrir o app. Atendemos os pedidos feitos pelo formulário em até 30 dias e avisamos você por e-mail. As respostas do formulário são apagadas depois que o pedido é atendido.",
-        "Ao excluir a conta, apagamos ou anonimizamos seus dados pessoais, exceto o que formos obrigados a guardar por lei ou para tratar uma denúncia em andamento. Cópias de segurança dos prestadores podem levar um tempo adicional para serem removidas.",
+        "Ao excluir a conta, apagamos seu perfil, personagens, campanhas, blogs, seguidores, notificações, as imagens que você enviou e, nas guildas, suas mensagens, tópicos, respostas e reações. As guildas que você criou são transferidas para um membro ativo ou, se não houver ninguém, excluídas. As mensagens e os comentários que você escreveu em conversas privadas, grupos, chats de campanha, blogs e notícias são anonimizados: passam a aparecer como de uma conta inexistente, sem o texto e sem anexos. Em alguns casos, como quando você já saiu de uma guilda ou foi banido dela, algum item pode não ser removido automaticamente; o app mostra a lista ao final, e você pode pedir a remoção por bolsoarcano@gmail.com. Mantemos apenas o que formos obrigados a guardar por lei e os registros de denúncias e de punições, pelo tempo necessário para tratar o caso e cumprir obrigações legais, além do e-mail de contas banidas, descrito abaixo. Cópias de segurança dos prestadores podem levar um tempo adicional para serem removidas.",
         "Se uma conta que foi banida for excluída, guardamos o e-mail dela de forma criptografada e com hash (uma versão embaralhada e irreversível do endereço), apenas para evitar que o banimento seja burlado com uma nova conta."
       ]
     },
